@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sari² Store POS</title>
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#6366f1">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icon-180.png">
+  <script>
+    // Open the app directly. If no valid session exists, seed a demo one
+    // (matches the "admin / Store Owner" login) so we land on the app, not login.
+    (function () {
+      var s = null;
+      try { s = JSON.parse(localStorage.getItem("session") || "null"); } catch (e) {}
+      var valid = s && s.expires && s.expires > Date.now();
+      if (!valid) {
+        localStorage.setItem("session", JSON.stringify({
+          user: "admin",
+          role: "Store Owner",
+          expires: Date.now() + 8 * 3600e3
+        }));
+      }
+      location.replace("home.html");
+    })();
+  </script>
+</head>
+<body></body>
+</html>

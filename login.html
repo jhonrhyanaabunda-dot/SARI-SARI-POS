@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sari² Store POS — Login</title>
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#6366f1">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icon-180.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="login-body">
+
+  <div class="login-container">
+    <div class="login-logo">S²</div>
+    <h2>Sari² Store POS</h2>
+    <p class="login-subtitle">Sign in to manage your store</p>
+
+    <div class="field">
+      <label for="username">Username</label>
+      <input class="input" type="text" id="username" placeholder="Enter username" autocomplete="username">
+    </div>
+
+    <div class="field">
+      <label for="password">Password</label>
+      <input class="input" type="password" id="password" placeholder="Enter password" autocomplete="current-password">
+    </div>
+
+    <button id="loginBtn" type="button" class="btn btn-primary btn-block btn-lg">Sign In</button>
+    <p id="error"></p>
+
+    <p class="login-hint">Demo credentials — <strong>admin</strong> / <strong>1234</strong></p>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

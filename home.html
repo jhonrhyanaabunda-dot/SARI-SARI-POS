@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sari² Store POS</title>
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#6366f1">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icon-180.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+
+    <!-- ===== SIDEBAR ===== -->
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-mark">S²</div>
+        <div>
+          <div class="brand-name">Sari² Store</div>
+          <div class="brand-sub">Point of Sale</div>
+        </div>
+      </div>
+
+      <nav class="nav">
+        <span class="nav-label">Main</span>
+        <button class="nav-item active" data-view="sell">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.7 13.4a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.6L23 6H6"/></svg>
+          Sell
+        </button>
+        <button class="nav-item" data-view="dashboard">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9"/><rect x="14" y="3" width="7" height="5"/><rect x="14" y="12" width="7" height="9"/><rect x="3" y="16" width="7" height="5"/></svg>
+          Dashboard
+        </button>
+
+        <span class="nav-label">Stock</span>
+        <button class="nav-item" data-view="inventory">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><path d="M3.27 6.96 12 12l8.73-5.04M12 22.08V12"/></svg>
+          Inventory
+        </button>
+        <button class="nav-item" data-view="stocks">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 7h-9M14 17H5M17 17a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM7 13a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/></svg>
+          Restock
+        </button>
+
+        <span class="nav-label">Records</span>
+        <button class="nav-item" data-view="sales">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/></svg>
+          Sales History
+        </button>
+        <button class="nav-item" data-view="utang">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 5h20v14H2zM2 10h20"/></svg>
+          Utang
+        </button>
+        <button class="nav-item" data-view="reports">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="M7 16l4-5 3 3 5-7"/></svg>
+          Reports
+        </button>
+
+        <span class="nav-label">System</span>
+        <button class="nav-item" data-view="settings">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          Settings
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="user-chip">
+          <div class="user-avatar" id="userAvatar">A</div>
+          <div>
+            <div class="user-name" id="userName">Admin</div>
+            <div class="user-role" id="userRole">Store Owner</div>
+          </div>
+        </div>
+        <button class="btn btn-ghost btn-block" onclick="toggleTheme()" style="color:#cbd5e1;border-color:#374151;margin-bottom:8px">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:18px;height:18px"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          Toggle theme
+        </button>
+        <button class="btn btn-ghost btn-block" onclick="logout()" style="color:#cbd5e1;border-color:#374151;">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:18px;height:18px"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg>
+          Log out
+        </button>
+      </div>
+    </aside>
+
+    <div class="backdrop" id="backdrop" onclick="toggleSidebar()"></div>
+
+    <!-- ===== MAIN ===== -->
+    <div class="main">
+      <header class="topbar">
+        <div style="display:flex;align-items:center;gap:14px">
+          <button class="btn btn-ghost btn-icon menu-toggle" onclick="toggleSidebar()">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:20px;height:20px"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          </button>
+          <div>
+            <h1 id="viewTitle">Sell</h1>
+            <div class="muted" id="todayDate"></div>
+          </div>
+        </div>
+        <button class="btn btn-primary" onclick="setView('sell')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:18px;height:18px"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          New Sale
+        </button>
+      </header>
+
+      <div class="content">
+
+        <!-- ===== SELL ===== -->
+        <section class="view" id="view-sell">
+          <div class="pos">
+            <div>
+              <div class="pos-toolbar">
+                <div class="search">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                  <input class="input" id="productSearch" placeholder="Search or scan barcode...">
+                </div>
+                <button class="btn btn-ghost btn-icon" id="scanBtn" onclick="startScanner()" title="Scan with camera">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:20px;height:20px"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2"/><line x1="7" y1="12" x2="17" y2="12"/></svg>
+                </button>
+              </div>
+              <div class="chips" id="categoryChips"></div>
+              <div class="product-grid" id="productGrid"></div>
+            </div>
+
+            <div class="cart card">
+              <div class="cart-head">
+                <h3>Current Order</h3>
+                <div style="display:flex;gap:6px;align-items:center">
+                  <button class="btn btn-ghost btn-icon held-btn" onclick="openHeld()" title="Held sales">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:18px;height:18px"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M8 9h8M8 13h5"/></svg>
+                    <span class="held-badge" id="heldBadge" style="display:none">0</span>
+                  </button>
+                  <button class="btn btn-ghost btn-icon" onclick="holdCart()" title="Hold this sale">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:18px;height:18px"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
+                  </button>
+                  <button class="btn btn-ghost btn-icon" onclick="clearCart()" title="Clear order">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:18px;height:18px"><path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+                  </button>
+                </div>
+              </div>
+              <div class="cart-items" id="cartItems"></div>
+              <div class="cart-foot">
+                <div class="cart-line"><span>Items</span><span id="cartCount">0</span></div>
+                <div class="cart-total"><span>Total</span><strong id="cartTotal">₱0.00</strong></div>
+                <button class="btn btn-success btn-block btn-lg" style="margin-top:16px" onclick="checkout()">
+                  Charge Payment
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===== DASHBOARD ===== -->
+        <section class="view hidden" id="view-dashboard">
+          <div class="chips" id="dashRangeChips"></div>
+          <div class="stat-grid">
+            <div class="stat card">
+              <div class="stat-icon green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div>
+              <div><div class="stat-value" id="statSales">₱0.00</div><div class="stat-label">Sales · <span class="stat-period">Today</span></div></div>
+            </div>
+            <div class="stat card">
+              <div class="stat-icon green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg></div>
+              <div><div class="stat-value" id="statProfit">₱0.00</div><div class="stat-label">Profit · <span class="stat-period">Today</span></div></div>
+            </div>
+            <div class="stat card">
+              <div class="stat-icon indigo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18M16 10a4 4 0 0 1-8 0"/></svg></div>
+              <div><div class="stat-value" id="statOrders">0</div><div class="stat-label">Orders · <span class="stat-period">Today</span></div></div>
+            </div>
+            <div class="stat card">
+              <div class="stat-icon amber"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg></div>
+              <div><div class="stat-value" id="statProducts">0</div><div class="stat-label">Products</div></div>
+            </div>
+            <div class="stat card">
+              <div class="stat-icon red"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></div>
+              <div><div class="stat-value" id="statLow">0</div><div class="stat-label">Low / Out of Stock</div></div>
+            </div>
+            <div class="stat card">
+              <div class="stat-icon indigo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 5h20v14H2zM2 10h20"/></svg></div>
+              <div><div class="stat-value" id="statUtang">₱0.00</div><div class="stat-label">Outstanding Utang</div></div>
+            </div>
+            <div class="stat card">
+              <div class="stat-icon amber"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg></div>
+              <div><div class="stat-value" id="statValue">₱0.00</div><div class="stat-label">Stock Value (at cost)</div></div>
+            </div>
+          </div>
+
+          <div class="view-head">
+            <div></div>
+            <button class="btn btn-primary" onclick="zReading()">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:18px;height:18px"><path d="M9 17H7A5 5 0 0 1 7 7h2M15 7h2a5 5 0 0 1 0 10h-2M8 12h8"/></svg>
+              Z-Reading (End of Day)
+            </button>
+          </div>
+
+          <div class="card panel">
+            <h3 class="panel-title">Items Needing Attention</h3>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Product</th><th>Price</th><th>Stock</th><th>Status</th></tr></thead>
+                <tbody id="lowStockTable"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===== INVENTORY ===== -->
+        <section class="view hidden" id="view-inventory">
+          <div class="card panel">
+            <h3 class="panel-title">Add New Product</h3>
+            <div class="form-grid">
+              <div class="field"><label for="itemName">Product name</label><input class="input" id="itemName" placeholder="e.g. Coke Mismo"></div>
+              <div class="field"><label for="itemCategory">Category</label><input class="input" id="itemCategory" list="catList" placeholder="e.g. Drinks"></div>
+              <div class="field"><label for="itemPrice">Price (₱)</label><input class="input" id="itemPrice" type="number" min="0" step="0.01" placeholder="0.00"></div>
+              <div class="field"><label for="itemCost">Cost (₱)</label><input class="input" id="itemCost" type="number" min="0" step="0.01" placeholder="0.00"></div>
+              <div class="field"><label for="itemStock">Stock</label><input class="input" id="itemStock" type="number" min="0" placeholder="0"></div>
+              <div class="field"><label for="itemBarcode">Barcode (optional)</label><input class="input" id="itemBarcode" placeholder="Scan or type"></div>
+              <div class="field"><label for="itemSupplier">Supplier (optional)</label><input class="input" id="itemSupplier" placeholder="e.g. Puregold"></div>
+              <div class="field"><label for="itemUnit">Base unit</label><input class="input" id="itemUnit" placeholder="pc"></div>
+            </div>
+            <details class="alt-unit-details">
+              <summary>Add a bigger selling unit (e.g. Pack / tingi)</summary>
+              <div class="grid-3" style="margin-top:12px">
+                <div class="field"><label for="itemAltName">Unit name</label><input class="input" id="itemAltName" placeholder="Pack"></div>
+                <div class="field"><label for="itemAltSize">= how many base units</label><input class="input" id="itemAltSize" type="number" min="1" step="1" placeholder="12"></div>
+                <div class="field"><label for="itemAltPrice">Unit price (₱)</label><input class="input" id="itemAltPrice" type="number" min="0" step="0.01" placeholder="0.00"></div>
+              </div>
+            </details>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px">
+              <button class="btn btn-primary" onclick="addItem()">Add Product</button>
+              <button class="btn btn-ghost" onclick="triggerProductCsv()" title="Import products from a CSV file">⬆️ Import CSV</button>
+              <input type="file" id="productCsvFile" accept=".csv,text/csv" hidden>
+            </div>
+            <datalist id="catList">
+              <option value="Drinks"><option value="Snacks"><option value="Noodles"><option value="Coffee"><option value="Bakery"><option value="Household"><option value="Tobacco"><option value="Other">
+            </datalist>
+          </div>
+
+          <div class="card panel">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:16px">
+              <h3 class="panel-title" style="margin:0">All Products</h3>
+              <div class="search" style="flex:0 1 280px">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                <input class="input" id="inventorySearch" placeholder="Search products...">
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Product</th><th>Category</th><th>Price</th><th>Cost</th><th>Margin</th><th>Stock</th><th>Status</th><th></th></tr></thead>
+                <tbody id="inventoryTable"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===== RESTOCK ===== -->
+        <section class="view hidden" id="view-stocks">
+          <div class="view-head">
+            <div><h2 style="font-size:18px">Restock Products</h2><p>Quickly add quantity to existing products.</p></div>
+          </div>
+          <div class="card panel">
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Product</th><th>Current Stock</th><th>Status</th><th>Add Stock</th></tr></thead>
+                <tbody id="stocksTable"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===== SALES HISTORY ===== -->
+        <section class="view hidden" id="view-sales">
+          <div class="view-head">
+            <div><h2 style="font-size:18px">Sales History</h2><p>Every completed transaction. Use View to reprint, or Void to reverse a sale.</p></div>
+            <button class="btn btn-ghost" onclick="exportSalesCSV()">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:18px;height:18px"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+              Export CSV
+            </button>
+          </div>
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
+            <div class="chips" id="salesFilterChips"></div>
+            <div class="search" style="flex:0 1 280px">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+              <input class="input" id="salesSearch" placeholder="Search receipt, customer, item...">
+            </div>
+          </div>
+          <div class="card panel">
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Date</th><th>Receipt</th><th>Items</th><th>Total</th><th></th></tr></thead>
+                <tbody id="salesTable"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===== UTANG ===== -->
+        <section class="view hidden" id="view-utang">
+          <div class="view-head">
+            <div><h2 style="font-size:18px">Utang (Credit)</h2><p>Track customers' outstanding balances and record payments.</p></div>
+            <div class="kpi"><span class="kpi-label">Total Outstanding</span><span class="kpi-value" id="utangTotal">₱0.00</span></div>
+          </div>
+          <div class="card panel">
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Customer</th><th>Balance</th><th></th></tr></thead>
+                <tbody id="utangTable"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===== REPORTS ===== -->
+        <section class="view hidden" id="view-reports">
+          <div class="view-head">
+            <div></div>
+            <div class="field" style="flex:0 1 240px;margin:0">
+              <label for="reportCashier">Cashier</label>
+              <select class="input" id="reportCashier" onchange="setReportCashier(this.value)"></select>
+            </div>
+          </div>
+          <div class="stat-grid">
+            <div class="stat card">
+              <div class="stat-icon green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div>
+              <div><div class="stat-value" id="repTotalSales">₱0.00</div><div class="stat-label">Net Sales (all time)</div></div>
+            </div>
+            <div class="stat card">
+              <div class="stat-icon indigo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg></div>
+              <div><div class="stat-value" id="repTotalProfit">₱0.00</div><div class="stat-label">Total Profit (all time)</div></div>
+            </div>
+          </div>
+          <div class="card panel"><h3 class="panel-title">Sales — Last 7 Days</h3><div class="bars" id="repTrend"></div></div>
+          <div class="card panel"><h3 class="panel-title">Best Sellers (by quantity)</h3><div class="bars" id="repProducts"></div></div>
+          <div class="card panel"><h3 class="panel-title">Sales by Category</h3><div class="bars" id="repCategories"></div></div>
+        </section>
+
+        <!-- ===== SETTINGS ===== -->
+        <section class="view hidden" id="view-settings">
+          <div class="settings-grid">
+            <div class="card panel">
+              <h3 class="panel-title">Store Profile</h3>
+              <div class="field" style="margin-bottom:12px"><label for="setStoreName">Store name (shown on receipts)</label><input class="input" id="setStoreName" placeholder="Sari² Store"></div>
+              <div class="field" style="margin-bottom:12px"><label for="setStoreAddress">Store address (receipt)</label><input class="input" id="setStoreAddress" placeholder="e.g. 123 Rizal St, Brgy. Uno"></div>
+              <div class="grid-2" style="margin-bottom:12px">
+                <div class="field"><label for="setStoreContact">Contact number</label><input class="input" id="setStoreContact" placeholder="e.g. 0917 000 0000"></div>
+                <div class="field"><label for="setStoreTin">TIN (optional)</label><input class="input" id="setStoreTin" placeholder="000-000-000-000"></div>
+              </div>
+              <div class="field" style="margin-bottom:12px"><label for="setReceiptFooter">Receipt footer message</label><input class="input" id="setReceiptFooter" placeholder="Salamat po! 🙏"></div>
+              <div class="grid-2" style="margin-bottom:16px">
+                <div class="field"><label for="setLowStock">Low-stock alert threshold</label><input class="input" id="setLowStock" type="number" min="1" step="1" placeholder="5"></div>
+                <div class="field"><label for="setAutoBackup">Backup reminder (days, 0 = off)</label><input class="input" id="setAutoBackup" type="number" min="0" step="1" placeholder="7"></div>
+              </div>
+              <button class="btn btn-primary" onclick="saveStoreSettings()">Save Settings</button>
+            </div>
+
+            <div class="card panel">
+              <h3 class="panel-title">Cashiers &amp; Users</h3>
+              <div id="userList" class="user-list" style="margin-bottom:16px"></div>
+              <div class="field" style="margin-bottom:10px"><label for="newUserName">Username</label><input class="input" id="newUserName" placeholder="e.g. cashier1"></div>
+              <div class="grid-2" style="margin-bottom:14px">
+                <div class="field"><label for="newUserPass">Password</label><input class="input" id="newUserPass" type="password" placeholder="min 4 chars"></div>
+                <div class="field"><label for="newUserRole">Role</label>
+                  <select class="input" id="newUserRole"><option>Cashier</option><option>Store Owner</option></select>
+                </div>
+              </div>
+              <button class="btn btn-primary" onclick="addUser()">Add User</button>
+            </div>
+
+            <div class="card panel">
+              <h3 class="panel-title">Change Password</h3>
+              <div class="field" style="margin-bottom:12px"><label for="pwCurrent">Current password</label><input class="input" id="pwCurrent" type="password"></div>
+              <div class="field" style="margin-bottom:12px"><label for="pwNew">New password</label><input class="input" id="pwNew" type="password"></div>
+              <div class="field" style="margin-bottom:16px"><label for="pwConfirm">Confirm new password</label><input class="input" id="pwConfirm" type="password"></div>
+              <button class="btn btn-primary" onclick="changePassword()">Update Password</button>
+            </div>
+
+            <div class="card panel">
+              <h3 class="panel-title">Backup &amp; Restore</h3>
+              <p class="hint-text" style="margin-bottom:16px">Your data is stored only in this browser. Export regularly to avoid losing it, and restore on another device.</p>
+              <div style="display:flex;gap:10px;flex-wrap:wrap">
+                <button class="btn btn-primary" onclick="exportData()">⬇️ Export Backup</button>
+                <button class="btn btn-ghost" onclick="triggerImport()">⬆️ Import Backup</button>
+              </div>
+              <p class="muted-sm" id="lastBackupInfo" style="margin-top:12px"></p>
+              <input type="file" id="importFile" accept="application/json" hidden>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-root" id="modalRoot"></div>
+  <div class="toast-wrap" id="toastWrap"></div>
+  <script src="script.js"></script>
+</body>
+</html>
